@@ -1,6 +1,8 @@
 <?php
 require __DIR__ . '/../app/bootstrap.php';
-$id = null; $book = null;
+$id = isset($_GET['id']) ? positive_id($_GET['id']) : null;
+$book = $id ? find_book(database(), $id) : null;
+if ($id && !$book) { http_response_code(404); exit('Libro no encontrado.'); }
 $errors = $_SESSION['errors'] ?? [];
 $data = $_SESSION['old'] ?? $book ?? ['titulo' => '', 'autor' => '', 'genero' => '', 'anio_publicacion' => ''];
 unset($_SESSION['errors'], $_SESSION['old']);
