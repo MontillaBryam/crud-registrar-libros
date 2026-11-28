@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/../app/bootstrap.php';
-
-$books = list_books(database());
+$search = is_string($_GET['q'] ?? null) ? trim($_GET['q']) : '';
+$books = list_books(database(), $search);
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 require __DIR__ . '/../app/header.php';
@@ -9,7 +9,7 @@ require __DIR__ . '/../app/header.php';
 <p class="hint">Consulta y organiza los libros de tu colección.</p>
 <?php if ($flash): ?><div class="alert" role="status"><?= e($flash) ?></div><?php endif; ?>
 <div class="toolbar"><span class="count"><?= count($books) ?> libro(s)</span><a class="button" href="form.php">+ Registrar libro</a></div>
-
+<form class="search" method="get"><input name="q" aria-label="Buscar por título o autor" placeholder="Buscar título o autor" maxlength="150" value="<?= e($search) ?>"><button>Buscar</button><a class="button secondary" href="index.php">Limpiar</a></form>
 <section class="card table-wrap">
 <?php if (!$books): ?><p class="empty">No hay libros para mostrar.</p><?php else: ?>
 <table><thead><tr><th>Título</th><th>Autor</th><th>Género</th><th>Año</th><th>Acciones</th></tr></thead><tbody>

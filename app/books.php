@@ -1,7 +1,17 @@
 <?php
 declare(strict_types=1);
-function list_books(PDO $db): array {
-    return $db->query('SELECT id, titulo, autor, genero, anio_publicacion FROM libros ORDER BY id DESC')->fetchAll();
+function list_books(PDO $db, string $search = ''): array {
+    $sql = 'SELECT id, titulo, autor, genero, anio_publicacion FROM libros';
+    $params = [];
+    if ($search !== '') {
+        // Tratar %, _ y [ como texto, no como comodines de SQL Server.
+        $term = '%' . str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], mb_substr($search, 0, 150)) . '%';
+        $sql .= ' WHERE titulo LIKE ? OR autor LIKE ?';
+        $params = [$term, $term];
+    }
+    $statement = $db->prepare($sql . ' ORDER BY id DESC');
+    $statement->execute($params);
+    return $statement->fetchAll();
 }
 function create_book(PDO $db, array $data): void {
     $statement = $db->prepare('INSERT INTO libros (titulo, autor, genero, anio_publicacion) VALUES (?, ?, ?, ?)');
