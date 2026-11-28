@@ -1,6 +1,20 @@
 <?php
 require __DIR__ . '/../app/bootstrap.php';
+
+$books = list_books(database());
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
 require __DIR__ . '/../app/header.php';
 ?>
-<section class="card"><h2>Tu biblioteca, organizada</h2><p>Proyecto preparado para implementar las cinco funcionalidades por ramas.</p></section>
+<p class="hint">Consulta y organiza los libros de tu colección.</p>
+<?php if ($flash): ?><div class="alert" role="status"><?= e($flash) ?></div><?php endif; ?>
+<div class="toolbar"><span class="count"><?= count($books) ?> libro(s)</span></div>
+
+<section class="card table-wrap">
+<?php if (!$books): ?><p class="empty">No hay libros para mostrar.</p><?php else: ?>
+<table><thead><tr><th>Título</th><th>Autor</th><th>Género</th><th>Año</th></tr></thead><tbody>
+<?php foreach ($books as $book): ?>
+<tr><td><?= e($book['titulo']) ?></td><td><?= e($book['autor']) ?></td><td><?= e($book['genero'] ?: '—') ?></td><td><?= e($book['anio_publicacion'] ?? '—') ?></td></tr>
+<?php endforeach; ?>
+</tbody></table><?php endif; ?></section>
 <?php require __DIR__ . '/../app/footer.php'; ?>
