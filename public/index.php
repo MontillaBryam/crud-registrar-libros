@@ -14,7 +14,7 @@ require __DIR__ . '/../app/header.php';
 <?php if (!$books): ?><p class="empty">No hay libros para mostrar.</p><?php else: ?>
 <table><thead><tr><th>Título</th><th>Autor</th><th>Género</th><th>Año</th><th>Acciones</th></tr></thead><tbody>
 <?php foreach ($books as $book): ?>
-<tr><td><?= e($book['titulo']) ?></td><td><?= e($book['autor']) ?></td><td><?= e($book['genero'] ?: '—') ?></td><td><?= e($book['anio_publicacion'] ?? '—') ?></td><td class="actions"><a href="form.php?id=<?= e($book['id']) ?>">Editar</a></td></tr>
+<tr><td><?= e($book['titulo']) ?></td><td><?= e($book['autor']) ?></td><td><?= e($book['genero'] ?: '—') ?></td><td><?= e($book['anio_publicacion'] ?? '—') ?></td><td class="actions"><a href="form.php?id=<?= e($book['id']) ?>">Editar</a><a class="delete-link" href="delete.php?id=<?= e($book['id']) ?>">Eliminar</a></td></tr>
 <?php endforeach; ?>
 </tbody></table><?php endif; ?></section>
 <?php require __DIR__ . '/../app/footer.php'; ?>
