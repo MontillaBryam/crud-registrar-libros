@@ -8,7 +8,7 @@ require __DIR__ . '/../app/header.php';
 ?>
 <p class="hint">Consulta y organiza los libros de tu colección.</p>
 <?php if ($flash): ?><div class="alert" role="status"><?= e($flash) ?></div><?php endif; ?>
-<div class="toolbar"><span class="count"><?= count($books) ?> libro(s)</span></div>
+<div class="toolbar"><span class="count"><?= count($books) ?> libro(s)</span><a class="button" href="form.php">+ Registrar libro</a></div>
 
 <section class="card table-wrap">
 <?php if (!$books): ?><p class="empty">No hay libros para mostrar.</p><?php else: ?>
