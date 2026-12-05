@@ -11,11 +11,11 @@ Dashboard para administrar títulos y tiendas de una librería. Incluye búsqued
 ## Ejecución local
 
 1. Inicia MySQL desde Laragon u otro entorno local.
-2. Crea la base ejecutando `CREATE DATABASE dblibreria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;` en MySQL. Selecciónala e importa `database/database.sql`. El script crea las tres tablas y carga tres editoriales de ejemplo.
+2. Crea la base ejecutando `CREATE DATABASE dblibreria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;` en MySQL. Selecciónala e importa `database/database.sql` para crear las tablas y cargar el catálogo de 24 libros y 12 tiendas.
 3. El proyecto usa `127.0.0.1:3306`, base `dblibreria`, usuario `root` y contraseña vacía como configuración local de ejemplo. Si tu entorno usa otros datos, copia `config/database.example.php` a `config/bookmanager.local.php` y ajusta sus valores.
 4. Desde la terminal de Laragon en la raíz del proyecto, ejecuta `php -S 127.0.0.1:8000 -t public` y abre [BookManager local](http://127.0.0.1:8000/).
 
-El proyecto anterior usaba SQL Server. Si necesitas conservar sus registros, expórtalos desde SQL Server e incorpóralos a `titulos` con un precio y un `id_pub` válido. El script de MySQL crea el esquema nuevo y carga las editoriales de ejemplo.
+Si necesitas migrar registros desde SQL Server, incorpóralos a `titulos` con un precio y un `id_pub` válido.
 
 ## Arquitectura
 
@@ -27,7 +27,7 @@ El proyecto anterior usaba SQL Server. Si necesitas conservar sus registros, exp
 
 ## Preparación para InfinityFree
 
-1. Selecciona la base de destino en phpMyAdmin e importa `database/database.sql`. Para cargar el catálogo de ejemplo, importa después `database/libros-y-librerias.sql` y `database/12-libros-adicionales.sql`, en ese orden. Los scripts usan la base seleccionada.
+1. Selecciona la base de destino en phpMyAdmin e importa `database/database.sql`. El archivo contiene el esquema y los datos del catálogo.
 2. Copia `config/database.example.php` a `config/bookmanager.local.php`. Usa el servidor MySQL del panel de InfinityFree, el puerto 3306, el nombre completo de la base, el usuario MySQL y la contraseña de hosting. El archivo con credenciales se configura en el servidor.
 3. Sube `index.php`, `.htaccess` y las carpetas `app`, `config`, `includes`, `models` y `public` dentro de `htdocs`. Incluye los archivos `.htaccess` de las carpetas privadas. La entrada directa es `/public/index.php`.
 4. Prueba crear, editar y eliminar un registro en cada módulo usando datos de demostración. El acceso al CRUD se ofrece a cualquier visitante de la URL mientras el alojamiento no exija autenticación.
