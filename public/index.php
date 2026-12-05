@@ -68,33 +68,35 @@ require __DIR__ . '/../includes/header.php';
         <p class="card panel empty"><?= $busqueda === ''
             ? 'Todavía no hay libros registrados.' : 'No se encontraron libros con ese título o autor.' ?></p>
     <?php else: ?>
-        <div class="catalog-grid" id="libros-catalogo">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4" id="libros-catalogo">
             <?php foreach ($libros as $libro): ?>
-                <article class="card book-card">
-                    <div class="card-body d-flex flex-column align-items-center text-center gap-2 px-3 py-4">
-                        <h2 class="h5 text-break mb-0"><?= $mostrar($libro['titulo']) ?></h2>
-                        <p class="book-author text-break mb-0"><?= $mostrar($libro['autor']) ?></p>
-                        <p class="fw-semibold mb-2"><?= $mostrar($libro['precio']) ?></p>
-                        <button class="btn btn-outline-primary mt-auto" type="button"
-                                aria-label="Ver libro: <?= $mostrar($libro['titulo']) ?>"
-                                data-bs-toggle="modal" data-bs-target="#detalle-libro"
-                                data-tiendas="<?= Web::e(json_encode(
-                                    $disponibilidad[$libro['id_titulo']] ?? [],
-                                    JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE
-                                )) ?>"
-                                <?php foreach (array_keys($camposLibro) as $campo): ?>
-                                    data-libro-<?= Web::e($campo) ?>="<?= $mostrar($libro[$campo]) ?>"
-                                <?php endforeach; ?>>
-                            Ver libro
-                        </button>
-                    </div>
-                </article>
+                <div class="col d-flex">
+                    <article class="card book-card w-100">
+                        <div class="card-body d-flex flex-column align-items-center text-center gap-2 px-3 py-4">
+                            <h2 class="h5 text-break mb-0"><?= $mostrar($libro['titulo']) ?></h2>
+                            <p class="book-author text-break mb-0"><?= $mostrar($libro['autor']) ?></p>
+                            <p class="fw-semibold mb-2"><?= $mostrar($libro['precio']) ?></p>
+                            <button class="btn btn-outline-primary mt-auto" type="button"
+                                    aria-label="Ver libro: <?= $mostrar($libro['titulo']) ?>"
+                                    data-bs-toggle="modal" data-bs-target="#detalle-libro"
+                                    data-tiendas="<?= Web::e(json_encode(
+                                        $disponibilidad[$libro['id_titulo']] ?? [],
+                                        JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE
+                                    )) ?>"
+                                    <?php foreach (array_keys($camposLibro) as $campo): ?>
+                                        data-libro-<?= Web::e($campo) ?>="<?= $mostrar($libro[$campo]) ?>"
+                                    <?php endforeach; ?>>
+                                Ver libro
+                            </button>
+                        </div>
+                    </article>
+                </div>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
 
     <?php if ($ultimaPagina > 1): ?>
-        <nav class="catalog-pages text-center" aria-label="Páginas de libros">
+        <nav class="d-flex flex-wrap justify-content-center gap-2 mt-4" aria-label="Páginas de libros">
             <?php if ($pagina > 1): ?>
                 <a class="btn btn-outline-primary" href="<?= $urlPagina($pagina - 1) ?>">Anterior</a>
             <?php endif; ?>
