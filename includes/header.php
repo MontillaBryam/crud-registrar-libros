@@ -12,7 +12,6 @@ $enModificacion = in_array($section, ['titulos', 'tiendas'], true);
     <link rel="stylesheet" href="<?= Web::e($base) ?>assets/style.css">
 </head>
 <body class="d-flex flex-column min-vh-100">
-<a class="skip-link" href="#contenido">Ir al contenido</a>
 <header class="site-header">
     <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
         <div class="container">
