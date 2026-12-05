@@ -1,11 +1,16 @@
-# Pruebas antes de fusionar
+# Pruebas locales de BookManager
 
-Arranca la aplicación desde la rama feature que vas a integrar. Comprueba únicamente las funcionalidades existentes en esa etapa. No marques una prueba como aprobada sin ejecutarla.
+Importa `database/database.sql` en una base MySQL vacía y levanta PHP con `php -S 127.0.0.1:8000 -t public`.
 
-1. **Listado y base:** ejecutar SQL, conectar y comprobar tres ejemplos. Reejecutar SQL no debe duplicarlos.
-2. **Registro:** crear un libro con tildes, verificar que aparece y que persiste al recargar. Refrescar no repite el envío. Título y autor vacíos deben rechazarse.
-3. **Edición:** cambiar el título y el año, comprobar persistencia sin crear otra fila. ID inexistente devuelve 404; ID no válido devuelve 400.
-4. **Eliminación:** cancelar conserva el libro; confirmar elimina solo el elegido. Abrir la confirmación por GET nunca elimina. Un POST sin token devuelve 403.
-5. **Validación y búsqueda:** probar año negativo, futuro, decimal y no numérico; título de 151 caracteres; autor vacío; arreglo en un campo enviado por POST. Deben rechazarse sin cambios en BD. Buscar por título y autor, limpiar búsqueda y probar texto sin coincidencias. El texto `<script>alert(1)</script>` debe verse como texto sin ejecutarse al guardarlo o buscarlo. Una búsqueda con comillas no debe romper la consulta.
+| Módulo | Comprobar | Resultado esperado |
+| --- | --- | --- |
+| Inicio | Abrir el dashboard y recorrer el menú. | Las dos tarjetas muestran los conteos y los enlaces abren sus módulos. |
+| Tiendas | Crear una tienda, editar su ciudad, abrir la confirmación y cancelar. | El listado refleja la edición y la fila sigue disponible al cancelar. |
+| Tiendas | Confirmar la eliminación de la tienda. | La fila desaparece y el contador baja. |
+| Tiendas | Enviar el nombre compuesto solo por espacios. | PHP indica que el nombre es obligatorio. |
+| Títulos | Crear un título con una editorial y un precio de 120.50. Editar el registro. | El listado muestra la editorial y el precio. El formulario carga la editorial seleccionada. |
+| Títulos | Buscar por título o autor. | El listado muestra las coincidencias. |
+| Títulos | Enviar un precio negativo. | PHP rechaza el formulario y conserva los datos para corregirlos. |
+| Títulos | Confirmar la eliminación del título. | La fila desaparece y el contador baja. |
 
-Consulta final en SSMS: `USE crud_registrar_libros; SELECT * FROM dbo.libros ORDER BY id DESC;`.
+Para las capturas de la entrega local, toma una del inicio, una del listado de tiendas con datos y otra del formulario de títulos con el selector de editorial abierto.

@@ -1,58 +1,36 @@
-# Registro de libros
+# BookManager
 
-Aplicación web para registrar, consultar, editar y eliminar libros. Incluye búsqueda por título o autor y validación de los datos ingresados.
-
-## Datos de cada libro
-
-- Título.
-- Autor.
-- Género (opcional).
-- Año de publicación (opcional).
-
-## Tecnologías
-
-- PHP.
-- SQL Server.
-- HTML y CSS.
+Dashboard para administrar títulos y tiendas de una librería. Incluye búsqueda por título o autor, formularios de edición, confirmación de eliminación y selección de editorial desde MySQL.
 
 ## Requisitos
 
-- PHP 8.3 o una versión posterior compatible con el controlador de SQL Server instalado.
-- Extensiones PHP `pdo_sqlsrv` y `mbstring`.
-- Microsoft ODBC Driver for SQL Server compatible con el controlador PHP.
-- Una instancia de SQL Server en ejecución.
-- SQL Server Management Studio u otra herramienta para ejecutar el script de la base de datos.
+- PHP 8.1 o superior con `pdo_mysql`.
+- MySQL compatible con InnoDB y `utf8mb4`.
+- phpMyAdmin o el cliente `mysql` para importar el esquema.
 
-## Instalación
+## Ejecución local
 
-1. Clonar el repositorio y abrir su carpeta.
-2. Ejecutar el archivo `database/database.sql` en SQL Server. El script crea la base `crud_registrar_libros`, la tabla `libros` y tres registros de ejemplo.
-3. Copiar `config/database.example.php` con el nombre `config/database.local.php`.
-4. Configurar el servidor y la autenticación en el archivo local. Con autenticación de Windows, dejar `username` y `password` en `null`. Con autenticación de SQL Server, indicar las credenciales correspondientes.
+1. Inicia MySQL desde Laragon u otro entorno local.
+2. Crea la base ejecutando `CREATE DATABASE dblibreria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;` en MySQL. Selecciónala e importa `database/database.sql`. El script crea las tres tablas y carga tres editoriales de ejemplo.
+3. El proyecto usa `127.0.0.1:3306`, base `dblibreria`, usuario `root` y contraseña vacía como configuración local de ejemplo. Si tu entorno usa otros datos, copia `config/database.example.php` a `config/bookmanager.local.php` y ajusta sus valores.
+4. Desde la terminal de Laragon en la raíz del proyecto, ejecuta `php -S 127.0.0.1:8000 -t public` y abre [BookManager local](http://127.0.0.1:8000/).
 
-El archivo `config/database.local.php` está excluido del control de versiones para evitar publicar credenciales. El controlador PDO_SQLSRV debe corresponder con la versión, arquitectura y configuración Thread Safety de PHP.
+El proyecto anterior usaba SQL Server. Si necesitas conservar sus registros, expórtalos desde SQL Server e incorpóralos a `titulos` con un precio y un `id_pub` válido. El script de MySQL crea el esquema nuevo y carga las editoriales de ejemplo.
 
-## Ejecución
+## Arquitectura
 
-Desde la raíz del proyecto, ejecutar:
+- `config/database.php` define la clase `Database` y configura PDO.
+- `models/Tienda.php` y `models/Titulo.php` encapsulan la persistencia. Las consultas se ejecutan mediante sentencias preparadas.
+- `app/Crud.php` coordina los formularios y listados. `app/Web.php` gestiona sesiones, protección CSRF, redirecciones y escape de texto.
+- `public/index.php` es el inicio. `public/views/tiendas` y `public/views/titulos` tienen las páginas de cada operación.
+- `includes/` contiene las vistas compartidas. El estilo adapta la [plantilla Dashboard de Bootstrap 5](https://getbootstrap.com/docs/5.3/examples/dashboard/).
 
-    php -S 127.0.0.1:8000 -t public
+## Preparación para InfinityFree
 
-Abrir http://127.0.0.1:8000 en el navegador. Para detener el servidor, presionar Ctrl+C. Este servidor se utiliza para desarrollo local.
+1. Selecciona la base de destino en phpMyAdmin e importa `database/database.sql`. Para cargar el catálogo de ejemplo, importa después `database/libros-y-librerias.sql` y `database/12-libros-adicionales.sql`, en ese orden. Los scripts usan la base seleccionada.
+2. Copia `config/database.example.php` a `config/bookmanager.local.php`. Usa el servidor MySQL del panel de InfinityFree, el puerto 3306, el nombre completo de la base, el usuario MySQL y la contraseña de hosting. El archivo con credenciales se configura en el servidor.
+3. Sube `index.php`, `.htaccess` y las carpetas `app`, `config`, `includes`, `models` y `public` dentro de `htdocs`. Incluye los archivos `.htaccess` de las carpetas privadas. La entrada directa es `/public/index.php`.
+4. Prueba crear, editar y eliminar un registro en cada módulo usando datos de demostración. El acceso al CRUD se ofrece a cualquier visitante de la URL mientras el alojamiento no exija autenticación.
 
-## Estructura del proyecto
 
-| Ruta | Contenido |
-|---|---|
-| `public/` | Páginas de la aplicación y estilos. |
-| `app/` | Conexión, consultas, validaciones y plantillas. |
-| `config/` | Configuración de conexión a la base de datos. |
-| `database/` | Script de creación de la base de datos. |
-| `docs/` | Documentación de pruebas y revisión de cambios. |
-
-## Uso
-
-Desde el listado principal se pueden registrar libros, buscar por título o autor, editar los datos y eliminar registros. La eliminación requiere confirmación.
-
-Los campos título y autor son obligatorios. El año de publicación, cuando se indica, debe ser un número entero entre 1 y el año actual.
-
+[Guía oficial de migración de InfinityFree](https://forum.infinityfree.com/t/how-to-migrate-your-website-to-infinityfree/49315)
