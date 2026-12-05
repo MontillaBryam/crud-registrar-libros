@@ -68,44 +68,41 @@ require __DIR__ . '/../includes/header.php';
         <p class="card panel empty"><?= $busqueda === ''
             ? 'Todavía no hay libros registrados.' : 'No se encontraron libros con ese título o autor.' ?></p>
     <?php else: ?>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="libros-catalogo">
+        <div class="catalog-grid" id="libros-catalogo">
             <?php foreach ($libros as $libro): ?>
-                <article class="col">
-                    <div class="card book-card h-100">
-                        <div class="card-body d-flex flex-column align-items-center text-center gap-2 px-3 py-4">
-                            <h2 class="h5 text-break mb-0"><?= $mostrar($libro['titulo']) ?></h2>
-                            <p class="book-author text-break mb-0"><?= $mostrar($libro['autor']) ?></p>
-                            <p class="fw-semibold mb-2"><?= $mostrar($libro['precio']) ?></p>
-                            <button class="btn btn-outline-primary mt-auto" type="button"
-                                    aria-label="Ver libro: <?= $mostrar($libro['titulo']) ?>"
-                                    data-bs-toggle="modal" data-bs-target="#detalle-libro"
-                                    data-tiendas="<?= Web::e(json_encode(
-                                        $disponibilidad[$libro['id_titulo']] ?? [],
-                                        JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE
-                                    )) ?>"
-                                    <?php foreach (array_keys($camposLibro) as $campo): ?>
-                                        data-libro-<?= Web::e($campo) ?>="<?= $mostrar($libro[$campo]) ?>"
-                                    <?php endforeach; ?>>
-                                Ver libro
-                            </button>
-                        </div>
+                <article class="card book-card">
+                    <div class="card-body d-flex flex-column align-items-center text-center gap-2 px-3 py-4">
+                        <h2 class="h5 text-break mb-0"><?= $mostrar($libro['titulo']) ?></h2>
+                        <p class="book-author text-break mb-0"><?= $mostrar($libro['autor']) ?></p>
+                        <p class="fw-semibold mb-2"><?= $mostrar($libro['precio']) ?></p>
+                        <button class="btn btn-outline-primary mt-auto" type="button"
+                                aria-label="Ver libro: <?= $mostrar($libro['titulo']) ?>"
+                                data-bs-toggle="modal" data-bs-target="#detalle-libro"
+                                data-tiendas="<?= Web::e(json_encode(
+                                    $disponibilidad[$libro['id_titulo']] ?? [],
+                                    JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE
+                                )) ?>"
+                                <?php foreach (array_keys($camposLibro) as $campo): ?>
+                                    data-libro-<?= Web::e($campo) ?>="<?= $mostrar($libro[$campo]) ?>"
+                                <?php endforeach; ?>>
+                            Ver libro
+                        </button>
                     </div>
                 </article>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
 
-    <nav class="catalog-pages text-center" aria-label="Páginas de libros">
-        <?php if ($pagina > 1): ?>
-            <a class="btn btn-outline-primary me-2" href="<?= $urlPagina($pagina - 1) ?>">Anterior</a>
-        <?php endif; ?>
-        <?php if ($pagina < $ultimaPagina): ?>
-            <a class="btn btn-primary" href="<?= $urlPagina($pagina + 1) ?>">Mostrar más</a>
-        <?php else: ?>
-            <button class="btn btn-primary" type="button" disabled>Mostrar más</button>
-            <p class="text-danger mt-2 mb-0">No hay más libros disponibles.</p>
-        <?php endif; ?>
-    </nav>
+    <?php if ($ultimaPagina > 1): ?>
+        <nav class="catalog-pages text-center" aria-label="Páginas de libros">
+            <?php if ($pagina > 1): ?>
+                <a class="btn btn-outline-primary" href="<?= $urlPagina($pagina - 1) ?>">Anterior</a>
+            <?php endif; ?>
+            <?php if ($pagina < $ultimaPagina): ?>
+                <a class="btn btn-primary" href="<?= $urlPagina($pagina + 1) ?>">Mostrar más</a>
+            <?php endif; ?>
+        </nav>
+    <?php endif; ?>
 </section>
 
 <ul class="catalog-totals list-unstyled d-flex justify-content-center flex-wrap gap-3 small mb-0">

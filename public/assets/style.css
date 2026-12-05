@@ -55,6 +55,20 @@ a { color: var(--accent); }
     margin: 0;
 }
 .catalog-heading p { margin-top: .7rem; color: var(--muted); }
+.catalog-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+@media (min-width: 576px) {
+    .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+    .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 992px) {
+    .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .book-card {
     border: 1px solid var(--line);
     border-radius: .75rem;
@@ -63,7 +77,13 @@ a { color: var(--accent); }
 }
 .book-card h2 { font-weight: 700; }
 .book-author { color: var(--muted); }
-.catalog-pages { margin-top: 2rem; }
+.catalog-pages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin-top: 2rem;
+}
 .catalog-totals {
     margin-top: 2.25rem;
     padding-top: .85rem;
